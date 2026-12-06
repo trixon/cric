@@ -15,6 +15,27 @@
     <name>application</name>
 
     <dependencies>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>branding</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>main</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Trixon -->
+        <dependency>
+            <groupId>se.trixon.almond</groupId>
+            <artifactId>nbp-actions</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>se.trixon.almond</groupId>
+            <artifactId>nbp-actions-osx</artifactId>
+        </dependency>
+
         <!-- NetBeans -->
         <dependency>
             <groupId>se.trixon.netbeans-platform</groupId>
@@ -107,27 +128,6 @@
                     <artifactId>org-netbeans-modules-masterfs-ui</artifactId>
                 </exclusion>
             </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>branding</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>main</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <!-- Trixon -->
-        <dependency>
-            <groupId>se.trixon.almond</groupId>
-            <artifactId>nbp-actions</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>se.trixon.almond</groupId>
-            <artifactId>nbp-actions-osx</artifactId>
         </dependency>
     </dependencies>
 

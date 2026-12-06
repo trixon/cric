@@ -27,11 +27,11 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.controlsfx.control.ListSelectionView;
+import se.trixon.almond.assets.dictionaries.Dict;
+import se.trixon.almond.fx.FxHelper;
+import se.trixon.almond.fx.component.FileChooserPane;
 import se.trixon.almond.nbp.Almond;
-import se.trixon.almond.util.Dict;
-import se.trixon.almond.util.fx.FxHelper;
-import se.trixon.almond.util.fx.control.FileChooserPane;
-import se.trixon.almond.util.fx.control.FileChooserPaneSwingFx;
+import se.trixon.almond.swingfx.component.FileChooserPaneSwingFx;
 import se.trixon.cric.core.Task.ModulePath;
 
 /**

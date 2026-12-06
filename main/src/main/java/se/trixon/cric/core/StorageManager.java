@@ -25,7 +25,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import org.openide.modules.Places;
 import org.openide.util.Exceptions;
-import se.trixon.almond.util.fx.FxHelper;
+import se.trixon.almond.fx.FxHelper;
 
 /**
  *

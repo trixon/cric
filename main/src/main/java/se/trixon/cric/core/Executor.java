@@ -33,7 +33,7 @@ import org.openide.windows.IOProvider;
 import org.openide.windows.InputOutput;
 import se.trixon.almond.nbp.output.OutputHelper;
 import se.trixon.almond.nbp.output.OutputLineMode;
-import se.trixon.almond.util.Dict;
+import se.trixon.almond.assets.dictionaries.Dict;
 
 /**
  *

@@ -19,7 +19,7 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
 import org.openide.util.NbPreferences;
-import se.trixon.almond.util.OptionsBase;
+import se.trixon.almond.core.OptionsBase;
 import se.trixon.cric.Cric;
 
 /**

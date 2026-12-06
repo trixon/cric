@@ -19,25 +19,9 @@
         <dependency>
             <groupId>se.trixon.netbeans-platform</groupId>
             <artifactId>basic</artifactId>
-            <version>30</version>
+            <version>32</version>
             <type>pom</type>
             <exclusions>
-                <exclusion>
-                    <groupId>org.netbeans.api</groupId>
-                    <artifactId>org-netbeans-libs-osgi</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.netbeans.api</groupId>
-                    <artifactId>org-netbeans-modules-netbinox</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.netbeans.modules</groupId>
-                    <artifactId>org-netbeans-libs-felix</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.netbeans.api</groupId>
-                    <artifactId>org-netbeans-core-netigso</artifactId>
-                </exclusion>
                 <exclusion>
                     <groupId>org.netbeans.modules</groupId>
                     <artifactId>org-netbeans-modules-core-kit</artifactId>
@@ -139,11 +123,11 @@
         <!-- Trixon -->
         <dependency>
             <groupId>se.trixon.almond</groupId>
-            <artifactId>almond-nbp-actions</artifactId>
+            <artifactId>nbp-actions</artifactId>
         </dependency>
         <dependency>
             <groupId>se.trixon.almond</groupId>
-            <artifactId>almond-nbp-actions-osx</artifactId>
+            <artifactId>nbp-actions-osx</artifactId>
         </dependency>
     </dependencies>
 

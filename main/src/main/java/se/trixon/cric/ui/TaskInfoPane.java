@@ -26,8 +26,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
+import se.trixon.almond.fx.FxHelper;
 import se.trixon.almond.nbp.NbHelper;
-import se.trixon.almond.util.fx.FxHelper;
 import se.trixon.cric.core.Task;
 
 /**

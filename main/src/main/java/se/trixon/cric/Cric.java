@@ -18,12 +18,12 @@ package se.trixon.cric;
 import java.io.IOException;
 import org.openide.util.Exceptions;
 import org.openide.windows.IOProvider;
+import se.trixon.almond.assets.dictionaries.Dict;
+import se.trixon.almond.core.GlobalState;
+import se.trixon.almond.core.SystemHelper;
+import se.trixon.almond.fx.FxHelper;
 import se.trixon.almond.nbp.output.OutputHelper;
 import se.trixon.almond.nbp.output.OutputLineMode;
-import se.trixon.almond.util.Dict;
-import se.trixon.almond.util.GlobalState;
-import se.trixon.almond.util.SystemHelper;
-import se.trixon.almond.util.fx.FxHelper;
 
 /**
  *

@@ -5,7 +5,7 @@
     <parent>
         <groupId>se.trixon.netbeans-platform</groupId>
         <artifactId>parent</artifactId>
-        <version>30</version>
+        <version>32</version>
     </parent>
 
     <groupId>se.trixon.cric</groupId>
@@ -24,4 +24,16 @@
     <properties>
         <brandingToken>cric</brandingToken>
     </properties>
+    
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>se.trixon.almond</groupId>
+                <artifactId>bom</artifactId>
+                <version>5.0.0-SNAPSHOT</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>

@@ -101,7 +101,8 @@ public class Task implements EditableListItem {
         command.add("zip-%d".formatted(mCompress));
 
         if (mEndian > 0) {
-            command.add(String.format("--endian %s", new String[]{"", "little", "big"}[mEndian]));
+            command.add("--endian");
+            command.add(new String[]{"", "little", "big"}[mEndian]);
         }
 
         var paths = new ArrayList<String>();

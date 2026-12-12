@@ -16,6 +16,8 @@
 package se.trixon.cric.ui;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -25,6 +27,7 @@ import javafx.scene.layout.BorderPane;
 import javax.swing.JFileChooser;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.controlsfx.control.ListSelectionView;
 import se.trixon.almond.assets.dictionaries.Dict;
@@ -32,6 +35,7 @@ import se.trixon.almond.fx.FxHelper;
 import se.trixon.almond.fx.component.FileChooserPane;
 import se.trixon.almond.nbp.Almond;
 import se.trixon.almond.swingfx.component.FileChooserPaneSwingFx;
+import se.trixon.cric.core.Task;
 import se.trixon.cric.core.Task.ModulePath;
 
 /**
@@ -43,8 +47,10 @@ public class ModulePathTab extends Tab {
     private final BorderPane mBorderPane = new BorderPane();
     private final FileChooserPaneSwingFx mFileChooserPane;
     private final ListSelectionView<String> mListSelectionView;
+    private final Task mTask;
 
-    public ModulePathTab(int tabCounter, ModulePath modulePath) {
+    public ModulePathTab(Task task, int tabCounter, ModulePath modulePath) {
+        mTask = task;
         mFileChooserPane = new FileChooserPaneSwingFx(Dict.PATH.toString(), Dict.PATH.toString(), Almond.getFrame(), JFileChooser.DIRECTORIES_ONLY);
         mListSelectionView = new ListSelectionView<>();
         ((Label) mListSelectionView.getSourceHeader()).setText(Dict.AVAILABLE.toString());
@@ -136,13 +142,44 @@ public class ModulePathTab extends Tab {
 
     private void rescanModuleDirectory(File dir) {
         mListSelectionView.getSourceItems().clear();
-
+        var modules = new TreeSet<String>();
         try {
-            mListSelectionView.getSourceItems().setAll(FileUtils.listFiles(dir, new String[]{"jmod"}, false).stream()
-                    .map(f -> FilenameUtils.getBaseName(f.getName()))
-                    .filter(s -> !mListSelectionView.getTargetItems().contains(s))
-                    .collect(Collectors.toCollection(TreeSet::new)));
-        } catch (Exception e) {
+            var moduleFile = new File(dir, "modules");
+            var jlinkFile = mTask.getJlink();
+            var executableSuffix = jlinkFile.getName().toLowerCase().endsWith(".exe") ? ".exe" : "";
+            var jimageFile = new File(jlinkFile.getParentFile(), "jimage" + executableSuffix);
+
+            if (moduleFile.isFile() && jlinkFile.isFile() && jimageFile.isFile()) {
+                var process = new ProcessBuilder(
+                        jimageFile.getPath(), "list", moduleFile.getPath())
+                        .redirectErrorStream(true)
+                        .start();
+
+                try (var lines = IOUtils.lineIterator(process.getInputStream(), StandardCharsets.UTF_8)) {
+                    while (lines.hasNext()) {
+                        var trimmed = lines.next().trim();
+                        if (trimmed.startsWith("Module:")) {
+                            var name = trimmed.substring("Module:".length()).trim();
+                            if (!name.isEmpty() && !mListSelectionView.getTargetItems().contains(name)) {
+                                modules.add(name);
+                            }
+                        }
+                    }
+                }
+                var exitCode = process.waitFor();
+                if (exitCode != 0) {
+                    throw new java.io.IOException("jimage list exited with code " + exitCode);
+                }
+            } else {
+                modules = FileUtils.listFiles(dir, new String[]{"jmod"}, false).stream()
+                        .map(f -> FilenameUtils.getBaseName(f.getName()))
+                        .filter(s -> !mListSelectionView.getTargetItems().contains(s))
+                        .collect(Collectors.toCollection(TreeSet::new));
+            }
+        } catch (IOException | InterruptedException e) {
+
         }
+
+        mListSelectionView.getSourceItems().setAll(modules);
     }
 }

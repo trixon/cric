@@ -236,7 +236,7 @@ public class TaskEditor extends BorderPane {
         mTabSelectionListener = (p, o, n) -> {
             if (mTabPane.getSelectionModel().getSelectedIndex() == 0) {
                 Platform.runLater(() -> {
-                    var modulePathTab = new ModulePathTab(mTabPane.getTabs().size(), null);
+                    var modulePathTab = new ModulePathTab(mTask, mTabPane.getTabs().size(), null);
                     mTabPane.getTabs().add(modulePathTab);
                     mTabPane.getSelectionModel().select(modulePathTab);
                 });
@@ -284,10 +284,10 @@ public class TaskEditor extends BorderPane {
         }
 
         if (task.getModulePaths().isEmpty()) {
-            tabs.add(new ModulePathTab(0, null));
+            tabs.add(new ModulePathTab(mTask, 0, null));
         } else {
             for (var modulePath : task.getModulePaths()) {
-                tabs.add(new ModulePathTab(tabs.size(), modulePath));
+                tabs.add(new ModulePathTab(mTask, tabs.size(), modulePath));
             }
         }
 
